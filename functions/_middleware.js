@@ -74,9 +74,26 @@ async function fetchCroSlotConfig(div, previewId, bypassCache) {
   }
 }
 
+const HERO_DUP_REDIRECTS = new Map([
+  ['/story/hero-s2-proof-2026-11-23', 'https://paradise-hero.com/story/hero-s2-proof-2026-11-26'],
+  ['/story/hero-s2-proof-2026-11-23.html', 'https://paradise-hero.com/story/hero-s2-proof-2026-11-26'],
+  ['/story/hero-s2-proof-2026-11-25', 'https://paradise-hero.com/story/hero-s2-proof-2026-11-26'],
+  ['/story/hero-s2-proof-2026-11-25.html', 'https://paradise-hero.com/story/hero-s2-proof-2026-11-26'],
+  ['/photobooth', 'https://paradise-hero.com/booth'],
+  ['/photobooth.html', 'https://paradise-hero.com/booth'],
+]);
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  if (url.hostname.toLowerCase() === 'www.paradise-hero.com') {
+    return Response.redirect('https://paradise-hero.com' + url.pathname + url.search, 301);
+  }
   const p = url.pathname.toLowerCase();
+
+  const dupTarget = HERO_DUP_REDIRECTS.get(p);
+  if (dupTarget) {
+    return Response.redirect(dupTarget, 301);
+  }
 
   const isBlockedDotfile = p.startsWith('/.') && !p.startsWith('/.well-known/');
   const isBlockedPrefix = BLOCKED_PREFIXES.some((pre) => p === pre || p.startsWith(pre));
