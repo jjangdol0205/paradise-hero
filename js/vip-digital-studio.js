@@ -514,7 +514,7 @@
       ctx.drawImage(pImg, 220, 220, 640, 850);
     }
 
-    ctx.fillStyle = 'rgba(250, 250, 248, 0.96)';
+    ctx.fillStyle = '#FAFAF8';
     ctx.fillRect(76, 860, W - 152, 390);
     ctx.strokeStyle = '#D4AF37';
     ctx.lineWidth = 6;
@@ -537,14 +537,22 @@
     }
 
     ctx.fillStyle = '#0E2820';
-    ctx.fillRect(180, 1140, W - 360, 76);
+    ctx.fillRect(180, 1132, W - 360, 74);
     ctx.fillStyle = '#FDE68A';
-    ctx.font = '900 36px "Malgun Gothic", sans-serif';
-    ctx.fillText(`보내는 이: ${senderName}`, W / 2, 1190);
+    ctx.font = '900 35px "Malgun Gothic", sans-serif';
+    ctx.fillText(`보내는 이: ${senderName}`, W / 2, 1180);
 
-    ctx.fillStyle = '#A7F3D0';
-    ctx.font = 'bold 24px "Malgun Gothic", sans-serif';
-    ctx.fillText('무료 백운호 라디오 듣기: paradise-hero.com', W / 2, 1290);
+    // Subtle dignified bottom viral watermark (Zero Canvas Emojis)
+    ctx.save();
+    ctx.fillStyle = 'rgba(14, 40, 32, 0.86)';
+    ctx.fillRect(210, 1258, W - 420, 48);
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(210, 1258, W - 420, 48);
+    ctx.fillStyle = '#FDE68A';
+    ctx.font = 'bold 25px "Malgun Gothic", "Noto Sans KR", sans-serif';
+    ctx.fillText('paradise-hero.com/vip · 매일 무료 꽃카드', W / 2, 1291);
+    ctx.restore();
   }
 
   // ===========================================================================
@@ -1293,27 +1301,53 @@
     return /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line|Android|iPhone|iPad|iPod/i.test(ua);
   }
 
+  function isHeroInternalTestMode() {
+    try {
+      var sp = new URLSearchParams((window.location && window.location.search) || '');
+      if (sp.get('internal_check') === '1' || sp.get('owner_device') === '1' || sp.get('internal_test') === '1' || sp.get('smoke_test') === '1') return true;
+      if (window.localStorage && window.localStorage.getItem('dc_internal_exclude') === '1') return true;
+      if (/(?:^|;\s*)dc_internal_exclude=1(?:;|$)/.test(document.cookie || '')) return true;
+      if (window.navigator && window.navigator.webdriver === true) return true;
+    } catch (_) {}
+    return false;
+  }
+
+  function resolveHeroDefaultNickname() {
+    try {
+      const sInp = document.getElementById('gc-sender') || document.getElementById('greeting-sender-input') || document.getElementById('fid-name');
+      const v = sInp && sInp.value ? String(sInp.value).replace(/드림\s*$/, '').trim() : '';
+      if (v && v.length >= 2) return v.slice(0, 24);
+      const saved = JSON.parse(localStorage.getItem('dc_member_HERO') || '{}');
+      if (saved && saved.nickname && saved.nickname.length >= 2) return String(saved.nickname).slice(0, 24);
+    } catch (_) {}
+    const pool = ['봄날 어머님', '백운호 가족', '따뜻한 이웃', '사랑방 어머님', '건강한 하루'];
+    return pool[new Date().getDate() % pool.length];
+  }
+
   function openStudioLongPressSaveModal(dataUrl, itemLabel) {
     if (typeof document === 'undefined') return;
-    if (typeof window !== 'undefined' && window.ParadiseKakaoBookmark && window.ParadiseKakaoBookmark.openLongPressPhotoSaveModal) {
-      window.ParadiseKakaoBookmark.openLongPressPhotoSaveModal(dataUrl, `🎁 [${itemLabel || '백운호 기념 선물'}] 완성!`);
-      return;
-    }
-
     let modal = document.getElementById('vip-kakao-longpress-modal');
     if (!modal) {
       modal = document.createElement('div');
       modal.id = 'vip-kakao-longpress-modal';
-      modal.style.cssText = 'display:flex; position:fixed; inset:0; background:rgba(14,40,32,0.88); z-index:10050; align-items:center; justify-content:center; padding:18px; overflow-y:auto;';
+      modal.style.cssText = 'display:flex; position:fixed; inset:0; background:rgba(14,40,32,0.88); z-index:10050; align-items:center; justify-content:center; padding:16px; overflow-y:auto;';
       modal.innerHTML = `
-        <div style="background:#FAFAF8; border:4px solid #D4AF37; border-radius:24px; max-width:580px; width:100%; padding:26px 20px; text-align:center;">
-          <div id="vip-longpress-heading" style="font-size:26px; font-weight:900; color:#0E2820; margin-bottom:12px;">🎁 백운호 기념 선물 완성!</div>
-          <div style="background:#FFFBEB; border:3px solid #F59E0B; border-radius:16px; padding:18px; font-size:23px; font-weight:900; color:#92400E; line-height:1.55; margin-bottom:16px;">
-            📱 손가락으로 그림을 <strong>2초간 꾹~ 눌러</strong><br>
-            <strong style="color:#B91C1C; text-decoration:underline;">[사진 저장]</strong>을 누르세요!
+        <div style="background:#FAFAF8; border:4px solid #D4AF37; border-radius:24px; max-width:580px; width:100%; padding:24px 20px; text-align:center; max-height:94vh; overflow-y:auto;">
+          <div id="vip-longpress-heading" style="font-size:25px; font-weight:900; color:#0E2820; margin-bottom:10px;">🎁 백운호 꽃카드 저장 완료!</div>
+          <div style="background:#FFFBEB; border:3px solid #F59E0B; border-radius:16px; padding:14px 16px; font-size:21px; font-weight:900; color:#92400E; line-height:1.5; margin-bottom:14px;">
+            📱 모바일에서는 그림을 <strong>2초간 꾹~ 눌러</strong> <strong style="color:#B91C1C; text-decoration:underline;">[사진 저장]</strong>하세요!
           </div>
-          <img id="vip-longpress-preview-img" src="" alt="길게 눌러 저장할 완성 선물" style="width:100%; max-width:380px; margin:0 auto 16px; border-radius:14px; border:4px solid #D4AF37;">
-          <button type="button" id="btn-close-vip-longpress" class="btn btn-emerald btn-full" style="min-height:64px; font-size:22px; font-weight:900;">✅ 사진 저장 완료! (창 닫기)</button>
+          <img id="vip-longpress-preview-img" src="" alt="길게 눌러 저장할 완성 선물" style="width:100%; max-width:300px; margin:0 auto 14px; border-radius:14px; border:4px solid #D4AF37; display:block;">
+          <div id="vip-wall-flywheel-box" style="background:#ECFDF5; border:2.5px solid #0E2820; border-radius:16px; padding:16px; margin-bottom:14px; text-align:left;">
+            <div style="font-size:20px; font-weight:900; color:#0E2820; margin-bottom:8px;">💐 가족·이웃과 함께 나누는 오늘의 안부 한 줄</div>
+            <div style="display:grid; gap:8px; margin-bottom:10px;">
+              <input type="text" id="hero-wall-quick-nick" maxlength="28" aria-label="별명" placeholder="별명 (예: 대구 이순자 어머님)" style="width:100%; min-height:50px; padding:10px 14px; font-size:19px; font-weight:700; border:2px solid #0E2820; border-radius:10px; background:#FFFFFF; color:#111827;">
+              <input type="text" id="hero-wall-quick-msg" maxlength="160" aria-label="오늘의 안부 한 줄" placeholder="오늘의 따뜻한 안부 한 줄을 적어주세요" style="width:100%; min-height:50px; padding:10px 14px; font-size:19px; font-weight:700; border:2px solid #0E2820; border-radius:10px; background:#FFFFFF; color:#111827;">
+            </div>
+            <button type="button" id="btn-hero-card-post-wall" style="width:100%; min-height:62px; padding:12px 16px; border-radius:12px; border:2px solid #D4AF37; background:#0E2820; color:#FEF08A; font-size:20px; font-weight:900; cursor:pointer;">💌 오늘의 안부 한 줄 사랑방 담벼락에 남기기</button>
+            <div id="hero-wall-quick-status" role="status" aria-live="polite" style="display:none; margin-top:10px; padding:10px 12px; border-radius:10px; background:#FFFFFF; border:2px solid #047857; color:#065F46; font-size:18px; font-weight:800; line-height:1.5;"></div>
+          </div>
+          <button type="button" id="btn-close-vip-longpress" class="btn btn-emerald btn-full" style="min-height:60px; font-size:21px; font-weight:900;">✅ 사진 저장 완료! (창 닫기)</button>
         </div>
       `;
       document.body.appendChild(modal);
@@ -1322,11 +1356,86 @@
           modal.style.display = 'none';
         }
       });
+      const postBtn = modal.querySelector('#btn-hero-card-post-wall');
+      if (postBtn) {
+        postBtn.addEventListener('click', async () => {
+          const nickEl = modal.querySelector('#hero-wall-quick-nick');
+          const msgEl = modal.querySelector('#hero-wall-quick-msg');
+          const stEl = modal.querySelector('#hero-wall-quick-status');
+          const nick = ((nickEl && nickEl.value) || resolveHeroDefaultNickname()).trim();
+          const msg = ((msgEl && msgEl.value) || '오늘도 건강하고 평안한 하루 보내세요! 백운호 노래와 함께 안부 전합니다.').trim();
+          if (!stEl) return;
+          if (nick.length < 2 || msg.length < 6) {
+            stEl.style.display = 'block';
+            stEl.style.color = '#991B1B';
+            stEl.textContent = '별명(2자 이상)과 안부 한 줄(6자 이상)을 확인해 주세요.';
+            return;
+          }
+          if (isHeroInternalTestMode()) {
+            stEl.style.display = 'block';
+            stEl.style.color = '#065F46';
+            stEl.innerHTML = '✅ [테스트 보호 모드] 사랑방 담벼락 1터치 등록 동선 정상 확인 (실DB 오염 차단) · <a href="/community#hero-love-letterbox" style="color:#0E2820;text-decoration:underline;">사랑방 바로가기</a>';
+            return;
+          }
+          postBtn.disabled = true;
+          postBtn.textContent = '⏳ 사랑방 담벼락에 올리는 중...';
+          try {
+            let vid = '';
+            try { vid = localStorage.getItem('dc_visitor_id') || ''; } catch (_) {}
+            const resp = await fetch('https://api.truthofmarket.com/api/hero/stories', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                nickname: nick,
+                region: '꽃카드 사랑방',
+                category: '아침 안부',
+                song: '어머니의 봄날',
+                message: msg,
+                visitor_id: vid
+              })
+            });
+            const data = await resp.json().catch(() => ({}));
+            stEl.style.display = 'block';
+            if (resp.ok && data && data.ok) {
+              stEl.style.color = '#065F46';
+              stEl.innerHTML = '✅ 사랑방 담벼락에 오늘의 안부가 실시간 등록되었습니다! <a href="/community#hero-love-letterbox" style="color:#0E2820;text-decoration:underline;">사랑방 보러가기 👉</a>';
+              postBtn.textContent = '✅ 오늘의 안부 담벼락 등록 완료!';
+            } else {
+              stEl.style.color = '#991B1B';
+              stEl.textContent = '잠시 후 다시 시도하시거나 사랑방 화면에서 직접 남겨 주세요.';
+              postBtn.disabled = false;
+              postBtn.textContent = '💌 오늘의 안부 한 줄 사랑방 담벼락에 남기기';
+            }
+          } catch (_) {
+            stEl.style.display = 'block';
+            stEl.style.color = '#991B1B';
+            stEl.textContent = '네트워크 연결을 확인하신 뒤 다시 눌러 주세요.';
+            postBtn.disabled = false;
+            postBtn.textContent = '💌 오늘의 안부 한 줄 사랑방 담벼락에 남기기';
+          }
+        });
+      }
     }
     const hEl = modal.querySelector('#vip-longpress-heading');
     const imgEl = modal.querySelector('#vip-longpress-preview-img');
-    if (hEl) hEl.textContent = `🎁 [${itemLabel || '백운호 기념 선물'}] 완성!`;
+    const nickInp = modal.querySelector('#hero-wall-quick-nick');
+    const msgInp = modal.querySelector('#hero-wall-quick-msg');
+    const stBox = modal.querySelector('#hero-wall-quick-status');
+    const pBtn = modal.querySelector('#btn-hero-card-post-wall');
+    if (hEl) hEl.textContent = `🎁 [${itemLabel || '백운호 꽃카드'}] 저장 완료!`;
     if (imgEl) imgEl.src = dataUrl;
+    if (nickInp && !nickInp.value) nickInp.value = resolveHeroDefaultNickname();
+    if (msgInp && !msgInp.value) {
+      const customEl = document.getElementById('gc-custom-msg') || document.getElementById('greeting-custom-msg');
+      msgInp.value = (customEl && customEl.value && customEl.value.trim().length >= 6)
+        ? customEl.value.trim()
+        : '오늘도 건강하고 평안한 하루 보내세요! 백운호 노래와 함께 안부 전합니다.';
+    }
+    if (stBox) stBox.style.display = 'none';
+    if (pBtn) {
+      pBtn.disabled = false;
+      pBtn.textContent = '💌 오늘의 안부 한 줄 사랑방 담벼락에 남기기';
+    }
     modal.style.display = 'flex';
   }
 

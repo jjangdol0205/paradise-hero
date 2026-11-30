@@ -185,9 +185,11 @@
     if (fromName) {
       ctx.fillText('— ' + fromName + ' 드림 —', W / 2, H - 122);
     }
-    ctx.fillStyle = 'rgba(255,255,255,0.82)';
-    ctx.font = '600 24px "Malgun Gothic", sans-serif';
-    ctx.fillText('🎵 ' + p.songTitle + '  ·  김쌤의영웅라디오 (paradise-hero.com)', W / 2, H - 64);
+    ctx.fillStyle = 'rgba(14, 40, 32, 0.72)';
+    ctx.fillRect(140, H - 94, W - 280, 46);
+    ctx.fillStyle = '#FDE68A';
+    ctx.font = 'bold 24px "Malgun Gothic", sans-serif';
+    ctx.fillText('paradise-hero.com/vip · 매일 무료 꽃카드', W / 2, H - 62);
   }
 
   function selectPreset(key, autoFocusPlayer) {
@@ -263,6 +265,11 @@
         a.click();
         if (window.DreamCompanyCRM && typeof window.DreamCompanyCRM.trackFunnelEvent === 'function') {
           window.DreamCompanyCRM.trackFunnelEvent('HERO', 'gift_download', { event_meta: 'winter_card_' + currentKey });
+        }
+        var toast = document.getElementById('heroWinterShareToast');
+        if (toast) {
+          toast.style.display = 'block';
+          toast.innerHTML = '✅ 겨울 꽃카드가 저장되었습니다! <a href="/community#hero-love-letterbox" style="color:#0E2820;font-weight:900;text-decoration:underline;">오늘의 안부 한 줄 사랑방 담벼락에 남기기 👉</a>';
         }
       });
     }

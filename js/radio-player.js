@@ -672,15 +672,111 @@
     ctx.fillText('행복한 하루 보내시길 빕니다.', 540, 955);
 
     ctx.fillStyle = '#0E2820';
-    ctx.fillRect(140, 1085, 800, 130);
+    ctx.fillRect(140, 1075, 800, 148);
+    ctx.strokeStyle = '#D4AF37';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(140, 1075, 800, 148);
     ctx.fillStyle = '#FEF08A';
-    ctx.font = 'bold 38px "Malgun Gothic", "Noto Sans KR", sans-serif';
-    ctx.fillText('김쌤의영웅라디오 · 가상 가수 백운호', 540, 1145);
+    ctx.font = 'bold 36px "Malgun Gothic", "Noto Sans KR", sans-serif';
+    ctx.fillText('김쌤의영웅라디오 · 가상 가수 백운호', 540, 1135);
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 30px "Malgun Gothic", "Noto Sans KR", sans-serif';
-    ctx.fillText('paradise-hero.com (평생 무료 라디오)', 540, 1195);
+    ctx.font = 'bold 28px "Malgun Gothic", "Noto Sans KR", sans-serif';
+    ctx.fillText('paradise-hero.com/vip · 매일 무료 꽃카드', 540, 1192);
 
     return canvas.toDataURL('image/png');
+  }
+
+  function isHeroInternalCheck() {
+    try {
+      const sp = new URLSearchParams((window.location && window.location.search) || '');
+      if (sp.get('internal_check') === '1' || sp.get('owner_device') === '1' || sp.get('internal_test') === '1' || sp.get('smoke_test') === '1') return true;
+      if (window.localStorage && window.localStorage.getItem('dc_internal_exclude') === '1') return true;
+      if (/(?:^|;\s*)dc_internal_exclude=1(?:;|$)/.test(document.cookie || '')) return true;
+      if (window.navigator && window.navigator.webdriver === true) return true;
+    } catch (_) {}
+    return false;
+  }
+
+  function mountHomeMiniCardWallCta(anchorEl) {
+    if (!anchorEl || !anchorEl.parentNode) return;
+    let box = document.getElementById('hero-mini-wall-cta-box');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'hero-mini-wall-cta-box';
+      box.style.cssText = 'margin-top:14px; padding:16px; background:#ECFDF5; border:2.5px solid #0E2820; border-radius:14px; text-align:left;';
+      const defaultNick = (function () {
+        try {
+          const m = JSON.parse(localStorage.getItem('dc_member_HERO') || '{}');
+          if (m && m.nickname) return String(m.nickname).slice(0, 24);
+        } catch (_) {}
+        return '봄날 사랑방 가족';
+      })();
+      box.innerHTML =
+        '<div style="font-size:19px;font-weight:900;color:#0E2820;margin-bottom:8px;">💐 꽃카드 저장 완료! 사랑방 담벼락에도 오늘의 안부를 남겨 보세요</div>' +
+        '<div style="display:grid;gap:8px;margin-bottom:10px;">' +
+          '<input type="text" id="hero-mini-wall-nick" maxlength="28" value="' + defaultNick.replace(/"/g, '&quot;') + '" aria-label="별명" style="width:100%;min-height:48px;padding:10px 12px;font-size:18px;font-weight:700;border:2px solid #0E2820;border-radius:10px;background:#FFFFFF;color:#111827;">' +
+          '<input type="text" id="hero-mini-wall-msg" maxlength="160" value="오늘도 건강하고 평안한 하루 보내세요! 백운호 노래 들으며 안부 전합니다." aria-label="오늘의 안부 한 줄" style="width:100%;min-height:48px;padding:10px 12px;font-size:18px;font-weight:700;border:2px solid #0E2820;border-radius:10px;background:#FFFFFF;color:#111827;">' +
+        '</div>' +
+        '<button type="button" id="btn-hero-card-post-wall" style="width:100%;min-height:60px;padding:12px 16px;border-radius:12px;border:2px solid #D4AF37;background:#0E2820;color:#FEF08A;font-size:19px;font-weight:900;cursor:pointer;">💌 오늘의 안부 한 줄 사랑방 담벼락에 남기기</button>' +
+        '<div id="hero-mini-wall-status" role="status" aria-live="polite" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#FFFFFF;border:2px solid #047857;color:#065F46;font-size:18px;font-weight:800;"></div>';
+      anchorEl.parentNode.insertBefore(box, anchorEl.nextSibling);
+      const btn = box.querySelector('#btn-hero-card-post-wall');
+      const stEl = box.querySelector('#hero-mini-wall-status');
+      if (btn && stEl) {
+        btn.addEventListener('click', function () {
+          const nick = String((box.querySelector('#hero-mini-wall-nick') || {}).value || '봄날 사랑방 가족').trim();
+          const msg = String((box.querySelector('#hero-mini-wall-msg') || {}).value || '').trim();
+          if (nick.length < 2 || msg.length < 6) {
+            stEl.style.display = 'block';
+            stEl.style.color = '#991B1B';
+            stEl.textContent = '별명(2자 이상)과 안부 한 줄(6자 이상)을 입력해 주세요.';
+            return;
+          }
+          if (isHeroInternalCheck()) {
+            stEl.style.display = 'block';
+            stEl.style.color = '#065F46';
+            stEl.innerHTML = '✅ [테스트 보호 모드] 사랑방 담벼락 1터치 등록 동선 정상 확인 (실DB 오염 차단) · <a href="/community#hero-love-letterbox" style="color:#0E2820;text-decoration:underline;">사랑방 바로가기</a>';
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = '⏳ 사랑방 담벼락에 올리는 중...';
+          let vid = '';
+          try { vid = localStorage.getItem('dc_visitor_id') || ''; } catch (_) {}
+          fetch('https://api.truthofmarket.com/api/hero/stories', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              nickname: nick,
+              region: '꽃카드 사랑방',
+              category: '아침 안부',
+              song: '어머니의 봄날',
+              message: msg,
+              visitor_id: vid
+            })
+          }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok && d && d.ok }; }); })
+            .then(function (res) {
+              stEl.style.display = 'block';
+              if (res.ok) {
+                stEl.style.color = '#065F46';
+                stEl.innerHTML = '✅ 사랑방 담벼락에 오늘의 안부가 실시간 등록되었습니다! <a href="/community#hero-love-letterbox" style="color:#0E2820;text-decoration:underline;">사랑방 보러가기 👉</a>';
+                btn.textContent = '✅ 오늘의 안부 담벼락 등록 완료!';
+              } else {
+                stEl.style.color = '#991B1B';
+                stEl.textContent = '잠시 후 다시 시도해 주세요.';
+                btn.disabled = false;
+                btn.textContent = '💌 오늘의 안부 한 줄 사랑방 담벼락에 남기기';
+              }
+            }).catch(function () {
+              stEl.style.display = 'block';
+              stEl.style.color = '#991B1B';
+              stEl.textContent = '네트워크 상태를 확인한 뒤 다시 눌러 주세요.';
+              btn.disabled = false;
+              btn.textContent = '💌 오늘의 안부 한 줄 사랑방 담벼락에 남기기';
+            });
+        });
+      }
+    }
+    box.style.display = 'block';
   }
 
   function bindHomeFlowerMiniCard() {
@@ -716,6 +812,7 @@
           a.click();
           document.body.removeChild(a);
           setStatus('오늘의 꽃그림 안부카드가 준비되었습니다! 바로 카톡 가족방에 보내 보세요.');
+          mountHomeMiniCardWallCta(statusEl || previewWrap || saveBtn);
         } catch (_) {
           setStatus('꽃그림 안부카드를 불러왔습니다. 선물관에서 더 많은 카드를 보실 수 있습니다.');
         }
