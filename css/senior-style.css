@@ -3504,3 +3504,122 @@ button[aria-pressed="true"].senior-btn,
   margin-top: 14px !important;
   line-height: 1.65 !important;
 }
+
+/* ==========================================================================
+   P0-3 Senior High-Contrast (7:1+) Nav, Schedule Tabs & Universal 64px Slim Mini-Bar
+   ========================================================================== */
+.main-nav .nav-link,
+.site-header .main-nav .nav-link {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+.main-nav .nav-link:hover,
+.main-nav .nav-link:focus,
+.main-nav .nav-link.active,
+.site-header .main-nav .nav-link.active {
+  color: #FEF08A !important;
+  background-color: #0E2820 !important;
+  border-bottom-color: #D4AF37 !important;
+}
+.btn-hero-club-segment {
+  background: #FFFFFF !important;
+  color: #0E2820 !important;
+  border-color: #475569 !important;
+}
+.btn-hero-club-segment span {
+  color: #0E2820 !important;
+}
+.btn-hero-club-segment.active {
+  background: #0E2820 !important;
+  color: #FEF08A !important;
+  border: 3px solid #D4AF37 !important;
+}
+.btn-hero-club-segment.active span,
+.btn-hero-club-segment.active .hero-club-segment-check {
+  color: #FEF08A !important;
+}
+.dc-snippet-answer,
+.dc-snippet-answer p,
+.dc-snippet-answer strong,
+.dc-snippet-answer li {
+  color: #1A1A1A !important;
+}
+
+/* Universal 64px (60~68px) Slim Sticky Audio Bar across Desktop, Tablet & Mobile */
+body {
+  padding-bottom: 148px !important;
+}
+.sticky-radio-bar,
+.sticky-radio-player {
+  height: 64px !important;
+  min-height: 60px !important;
+  max-height: 68px !important;
+  padding: 6px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden !important;
+}
+.sticky-radio-bar .radio-bar-inner,
+.sticky-radio-player .radio-bar-inner {
+  width: 100% !important;
+  max-width: 1040px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+.sticky-radio-bar .radio-live-badge,
+.sticky-radio-bar .radio-wifi-notice,
+.sticky-radio-player .radio-live-badge,
+.sticky-radio-player .radio-wifi-notice {
+  display: none !important;
+}
+.sticky-radio-bar .radio-info,
+.sticky-radio-player .radio-info {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+}
+.sticky-radio-bar .radio-track-title,
+.sticky-radio-player .radio-track-title {
+  font-size: 16px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  color: #FFFFFF !important;
+}
+.sticky-radio-bar .radio-controls,
+.sticky-radio-player .radio-controls {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+  width: auto !important;
+}
+.sticky-radio-bar .btn-radio-play,
+.sticky-radio-bar .btn-radio-secondary,
+.sticky-radio-bar #btn-radio-toggle,
+.sticky-radio-bar #btn-radio-next,
+.sticky-radio-bar #btn-radio-prev,
+.sticky-radio-bar #btn-radio-expand-up,
+.sticky-radio-bar .btn-radio-expand-up {
+  min-height: 46px !important;
+  max-height: 48px !important;
+  height: 46px !important;
+  padding: 6px 14px !important;
+  font-size: 16px !important;
+  line-height: 1.15 !important;
+  border-radius: 10px !important;
+  width: auto !important;
+  flex-shrink: 0 !important;
+}
+.sticky-radio-mini-drawer {
+  bottom: 72px !important;
+}
+
