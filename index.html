@@ -489,14 +489,46 @@
       <p class="hero-club-safe-note">🔒 스팸 광고 없이 정직한 라디오 소식만 보내드리며, 모든 편지 하단에서 1클릭 수신거부가 가능합니다.</p>
     </section>
 
-    <!-- 정식 대표 롱폼 [1화] 특집 쇼케이스 섹션 -->
+    <!-- 정식 대표 롱폼 [1화·2화] 특집 쇼케이스 섹션 -->
     <section id="hero-ep1-showcase-section" class="senior-card" style="margin-top: 16px; padding: 12px 16px;">
       <details id="hero-ep1-details-wrap" class="hero-senior-accordion">
         <summary style="min-height: 62px; display: flex; align-items: center; justify-content: space-between; font-size: 20px; font-weight: 900; color: #0E2820;">
-          <span>🌟 [1화] 어머님 감동 사연 2편 + 백운호 3곡 연속 특집 펼쳐보기</span>
+          <span>🌟 [2화 최신 공개 · 1화 다시듣기] 어머님 연속극장 + 백운호 3곡 완곡 특집 펼쳐보기</span>
           <span>▼</span>
         </summary>
         <div style="margin-top: 12px;">
+      <!-- 정식 대표 롱폼 [2화·연속극장 2부] 최신 공개 카드 -->
+      <div id="hero-ep2-flagship-showcase" style="margin-top: 12px; background: linear-gradient(135deg, #FFFBEB 0%, #ECFDF5 100%); border: 3px solid #D4AF37; border-radius: 18px; padding: 20px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
+          <span style="background: #0E2820; color: #FEF08A; font-size: 17px; font-weight: 900; padding: 6px 14px; border-radius: 999px;">
+            🔥 최신 정규 방송 [2화·연속극장 2부] · 15:09 · 3곡 완곡
+          </span>
+          <span id="hero-ep2-showcase-status" style="font-size: 18px; font-weight: 800; color: #1B4D3E;">
+            📻 2부 (지금 재생 중 · 최신 정규 방송)
+          </span>
+        </div>
+        <h3 style="font-size: 24px; line-height: 1.4; font-weight: 900; color: #0E2820; margin: 0 0 10px;">
+          [2화·연속극장 2부] 어머니 서랍 편지 10년 만의 큰아들 답장 &amp; 백운호 3곡 완곡
+        </h3>
+        <p style="font-size: 20px; line-height: 1.6; color: #1F2937; font-weight: 700; margin: 0 0 16px;">
+          1화 어머님 서랍 편지의 10년 만의 답장과 부산 영도 아버님 사연, 그리고 <strong>〈항구의 등불〉 · 〈고향역 첫차〉 · 〈내 인생의 금빛 노을〉</strong> 3곡 완곡(15:09)을 바로 들으실 수 있습니다.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: center;">
+          <div id="hero-ep2-video-mount">
+            <button type="button" data-play-flagship-ep2="1" aria-label="2화 연속극장 2부 백운호 3곡 완곡 재생" style="display: block; width: 100%; padding: 0; border: 3px solid #0E2820; border-radius: 14px; overflow: hidden; cursor: pointer; background: #0E2820; position: relative;">
+              <img src="assets/ep2_flagship_thumb_1280x720.png" alt="2화 연속극장 2부 백운호 3곡 완곡 대표 화면" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;" loading="lazy">
+            </button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button type="button" class="senior-btn btn-gold" data-play-flagship-ep2="1" style="min-height: 66px; font-size: 21px;">
+              <span>▶ 지금 [2화·연속극장 2부] 3곡 완곡 듣기</span>
+            </button>
+            <a href="/radio#hero-ep2-flagship-showcase" class="senior-btn btn-outline" style="min-height: 60px; font-size: 19px; text-decoration: none;">
+              <span>📻 라디오 방송관에서 1화·2화 전체 보기 👉</span>
+            </a>
+          </div>
+        </div>
+      </div>
 <!-- 정식 대표 롱폼 [1화] 특집 쇼케이스 카드 (깨진 임베드 0건 · 즉시 무광고 연속 스트림 재생 & 유튜브 업로드 즉시 videoId 연동) -->
       <div id="hero-ep1-flagship-showcase" style="margin-top: 20px; background: linear-gradient(135deg, #FFFDF5 0%, #F0FDF4 100%); border: 3px solid #D4AF37; border-radius: 18px; padding: 20px;">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
@@ -828,7 +860,7 @@
   <script src="/assets/csp/inline_262b1a5f89c0.js?v=20261121vl2"></script>
   <script src="js/hq_member_crm_client.js?v=20261128sw"></script>
   <script src="js/senior-accessibility.js?v=20261122sprint2"></script>
-  <script src="js/radio-player.js?v=20261128sw"></script>
+  <script src="js/radio-player.js?v=20261130ep2"></script>
   <script src="js/hero-family-lounge.js?v=20261123a"></script>
   <script defer src="js/dc-ux-addons.js?v=20261128ta"></script>
 </body>

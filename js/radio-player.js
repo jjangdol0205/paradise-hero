@@ -149,6 +149,14 @@
     ]
   };
 
+  // 정식 대표 롱폼 [2화·연속극장 2부] (15:09 · 3곡 완곡 · 전체공개 확정)
+  const FLAGSHIP_EP2_CONFIG = {
+    title: '[2화·연속극장 2부] 어머니 서랍 편지 10년 만의 큰아들 답장 & 백운호 3곡 완곡 (15:09)',
+    youtubeVideoId: 'ST1k-nKO2L4',
+    channelUrl: 'https://www.youtube.com/@%EA%B9%80%EC%8C%A4%EC%9D%98%EC%98%81%EC%9B%85%EB%9D%BC%EB%94%94%EC%98%A4',
+    poster: 'assets/ep2_flagship_thumb_1280x720.png'
+  };
+
   let currentIndex = 0;
   let isPlaying = false;
   let customBannerTitle = '';
@@ -889,6 +897,33 @@
     focusStudioSection();
   }
 
+  function activateFlagshipEpisode2() {
+    if (typeof document === 'undefined') return;
+    const vid = (FLAGSHIP_EP2_CONFIG.youtubeVideoId || '').trim();
+    const mount = document.getElementById('hero-ep2-video-mount');
+    if (vid && /^[A-Za-z0-9_-]{11}$/.test(vid) && mount) {
+      try {
+        const audio = document.getElementById('baek-studio-audio');
+        if (audio && !audio.paused) audio.pause();
+      } catch (e) {}
+      mount.innerHTML =
+        '<div class="hero-ep2-iframe-frame" style="position:relative;width:100%;height:0;padding-top:56.25%;margin:0 0 18px;border-radius:14px;overflow:hidden;border:3px solid #D4AF37;background:#000;z-index:1;">' +
+        '<iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0" ' +
+        'title="' + FLAGSHIP_EP2_CONFIG.title.replace(/"/g, '&quot;') + '" ' +
+        'style="position:absolute;inset:0;width:100%;height:100%;border:0;" ' +
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+      const statusBadge = document.getElementById('hero-ep2-showcase-status');
+      if (statusBadge) {
+        statusBadge.textContent = '🔴 2부 (지금 재생 중 · 최신 정규 방송 · 15:09)';
+      }
+      if (typeof mount.scrollIntoView === 'function') {
+        try { mount.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      }
+      return;
+    }
+    playEpisodeByIndex(2);
+  }
+
   function initRadioPlayer() {
     loadState();
     const deepLinked = applyQueryDeepLink();
@@ -984,6 +1019,12 @@
         activateFlagshipEpisode1();
       });
     });
+    document.querySelectorAll('[data-play-flagship-ep2]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        activateFlagshipEpisode2();
+      });
+    });
   }
 
   if (typeof document !== 'undefined') {
@@ -996,13 +1037,16 @@
 
   if (typeof window !== 'undefined') {
     window.HERO_FLAGSHIP_EP1_CONFIG = FLAGSHIP_EP1_CONFIG;
+    window.HERO_FLAGSHIP_EP2_CONFIG = FLAGSHIP_EP2_CONFIG;
     window.ParadiseRadio = {
       episodes: RADIO_EPISODES,
       flagshipEp1: FLAGSHIP_EP1_CONFIG,
+      flagshipEp2: FLAGSHIP_EP2_CONFIG,
       togglePlay: togglePlay,
       nextEpisode: nextEpisode,
       playEpisode: playEpisodeByIndex,
       playFlagshipEp1: activateFlagshipEpisode1,
+      playFlagshipEp2: activateFlagshipEpisode2,
       applyQueryDeepLink: applyQueryDeepLink,
       getAccumulatedPlaySeconds: function () { return accumulatedPlaySeconds; }
     };
@@ -1011,7 +1055,8 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
       RADIO_EPISODES,
-      FLAGSHIP_EP1_CONFIG
+      FLAGSHIP_EP1_CONFIG,
+      FLAGSHIP_EP2_CONFIG
     };
   }
 })();
