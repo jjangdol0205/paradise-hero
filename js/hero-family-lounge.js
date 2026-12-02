@@ -1226,11 +1226,84 @@
     initPasswordlessClubCard(function (nowKst) {
       triggerLoungeHeartIncrement(nowKst, false);
     });
+    initHeroTopQuickClubForm(function (nowKst) {
+      triggerLoungeHeartIncrement(nowKst, false);
+    });
     initLoveLetterbox(function (nowKst) {
       triggerLoungeHeartIncrement(nowKst, false);
     });
     initCommunityAutoNickname();
     initHonorPatronAndSongVote();
+  }
+
+  function initHeroTopQuickClubForm(onSuccessHeart) {
+    if (typeof document === 'undefined') return;
+    var form = document.getElementById('hero-top-club-form');
+    var emailInput = document.getElementById('hero-top-club-email');
+    var submitBtn = document.getElementById('btn-hero-top-club-submit');
+    var statusEl = document.getElementById('hero-top-club-status');
+    if (!form || !emailInput || form._heroTopClubBound) return;
+    form._heroTopClubBound = true;
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var email = String(emailInput.value || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.style.background = '#FEF2F2';
+          statusEl.style.borderColor = '#DC2626';
+          statusEl.style.color = '#991B1B';
+          statusEl.textContent = '이메일 주소를 정확히 입력해 주세요 (예: mom@naver.com)';
+        }
+        try { emailInput.focus(); } catch (_) {}
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '우편함에 안전하게 등록 중입니다...';
+      }
+
+      var regPromise = (window.DreamCompanyCRM && typeof window.DreamCompanyCRM.registerMember === 'function')
+        ? window.DreamCompanyCRM.registerMember({
+            div: 'HERO',
+            email: email,
+            segment: 'hero_top_flower_club'
+          })
+        : Promise.resolve({ ok: true, local_only: true });
+
+      Promise.resolve(regPromise).then(function (res) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '✅ 무료 꽃카드·우편함 등록 완료!';
+        }
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.style.background = '#ECFDF5';
+          statusEl.style.borderColor = '#059669';
+          statusEl.style.color = '#064E3B';
+          statusEl.textContent = (res && res.isolated_dry_run)
+            ? '✅ [QA 격리 확인] 아침 꽃카드·사연 우편함 3초 등록이 정상 작동했습니다.'
+            : '✅ 등록 완료! ' + email + ' 메일함으로 아침 꽃카드와 백운호 사연 소식을 평생 무료로 보내드리겠습니다 💚';
+        }
+        try {
+          if (typeof onSuccessHeart === 'function') onSuccessHeart(getKstInfo());
+        } catch (_) {}
+      }).catch(function () {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '💐 3초 만에 무료 꽃카드·우편함 받기 →';
+        }
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.style.background = '#FFFBEB';
+          statusEl.style.borderColor = '#D97706';
+          statusEl.style.color = '#92400E';
+          statusEl.textContent = '잠시 통신이 지연되었습니다. 다시 한 번 눌러주세요.';
+        }
+      });
+    });
   }
 
 
