@@ -930,9 +930,9 @@
       + '<div class="dc-sat-vote-bar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:' + (isHero ? '18px 20px' : '12px 16px') + ';border:1px solid rgba(120,120,120,0.24);border-radius:10px;margin-top:14px;font-size:' + fontPx + ';">'
       + '  <span class="dc-sat-prompt" style="font-weight:600;">' + labels.prompt + '</span>'
       + '  <div class="dc-sat-actions" style="display:flex;flex-wrap:wrap;gap:8px;">'
-      + '    <button type="button" data-dc-vote="up" style="cursor:pointer;padding:' + padBtn + ';border-radius:8px;border:1px solid rgba(16,185,129,0.45);background:rgba(16,185,129,0.10);color:inherit;font-weight:700;font-size:' + fontPx + ';">[+] ' + labels.up + '</button>'
-      + '    <button type="button" data-dc-vote="neutral" style="cursor:pointer;padding:' + padBtn + ';border-radius:8px;border:1px solid rgba(148,163,184,0.45);background:transparent;color:inherit;font-weight:600;font-size:' + fontPx + ';">[=] ' + labels.neutral + '</button>'
-      + '    <button type="button" data-dc-vote="down" style="cursor:pointer;padding:' + padBtn + ';border-radius:8px;border:1px solid rgba(239,68,68,0.38);background:transparent;color:inherit;font-weight:600;font-size:' + fontPx + ';">[-] ' + labels.down + '</button>'
+      + '    <button type="button" data-dc-vote="up" aria-label="' + labels.up + '" style="cursor:pointer;padding:' + padBtn + ';border-radius:8px;border:1px solid rgba(16,185,129,0.45);background:rgba(16,185,129,0.10);color:inherit;font-weight:700;font-size:' + fontPx + ';">[+] ' + labels.up + '</button>'
+      + '    <button type="button" data-dc-vote="neutral" aria-label="' + labels.neutral + '" style="cursor:pointer;padding:' + padBtn + ';border-radius:8px;border:1px solid rgba(148,163,184,0.45);background:transparent;color:inherit;font-weight:600;font-size:' + fontPx + ';">[=] ' + labels.neutral + '</button>'
+      + '    <button type="button" data-dc-vote="down" aria-label="' + labels.down + '" style="cursor:pointer;padding:' + padBtn + ';border-radius:8px;border:1px solid rgba(239,68,68,0.38);background:transparent;color:inherit;font-weight:600;font-size:' + fontPx + ';">[-] ' + labels.down + '</button>'
       + '  </div>'
       + '</div>';
 

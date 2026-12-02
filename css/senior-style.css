@@ -100,6 +100,10 @@ button, input, textarea, select {
   font-family: inherit;
 }
 
+input, textarea, select {
+  font-size: 20px;
+}
+
 h1, h2, .section-title, .safe-special-store-title, .brand-logo .logo-text, .footer-title {
   font-family: 'Nanum Myeongjo', 'Pretendard Variable', 'Pretendard', serif;
   text-wrap: balance;
