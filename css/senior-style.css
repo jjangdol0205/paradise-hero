@@ -3726,18 +3726,29 @@ body {
   color: #475569 !important;
 }
 
-.hero-atf-title {
-  font-size: clamp(28px, 3.6vw, 40px) !important;
-  line-height: 1.32 !important;
-  font-weight: 800 !important;
-  color: #0E2820;
-}
-
 .section-title,
 .safe-special-store-title {
   font-size: clamp(24px, 2.5vw, 28px) !important;
   line-height: 1.38 !important;
   color: #0E2820;
+}
+
+h1.hero-atf-title,
+#hero-main-heading {
+  font-size: clamp(29px, 3.4vw, 40px) !important;
+  line-height: 1.32 !important;
+  font-weight: 800 !important;
+  color: #0E2820;
+}
+
+#hero-love-wall-list,
+#hero-love-wall-list *,
+.love-wall-card,
+.love-wall-card span,
+.love-wall-card p,
+.love-wall-card time {
+  font-size: 20px !important;
+  line-height: 1.65 !important;
 }
 
 .safe-visual-title {
@@ -3806,9 +3817,9 @@ body {
   }
   .sticky-radio-bar,
   .sticky-radio-player {
-    height: 62px !important;
-    min-height: 60px !important;
-    max-height: 64px !important;
+    height: 64px !important;
+    min-height: 62px !important;
+    max-height: 66px !important;
     padding: 4px 8px !important;
   }
   .sticky-radio-bar .radio-track-title,
@@ -3819,9 +3830,9 @@ body {
   .sticky-radio-bar #btn-radio-toggle,
   .sticky-radio-bar #btn-radio-expand-up,
   .sticky-radio-bar .btn-radio-expand-up {
-    min-height: 48px !important;
-    max-height: 50px !important;
-    height: 48px !important;
+    min-height: 52px !important;
+    max-height: 54px !important;
+    height: 52px !important;
     padding: 6px 10px !important;
     font-size: 20px !important;
     letter-spacing: -0.04em !important;
@@ -3838,6 +3849,18 @@ body {
 .sticky-radio-bar #btn-radio-expand-up,
 .sticky-radio-bar .btn-radio-expand-up {
   font-size: 20px !important;
+}
+
+.sticky-radio-bar .btn-radio-play,
+.sticky-radio-bar .btn-radio-secondary,
+.sticky-radio-bar #btn-radio-toggle,
+.sticky-radio-bar #btn-radio-next,
+.sticky-radio-bar #btn-radio-prev,
+.sticky-radio-bar #btn-radio-expand-up,
+.sticky-radio-bar .btn-radio-expand-up {
+  min-height: 52px !important;
+  max-height: 54px !important;
+  height: 52px !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
