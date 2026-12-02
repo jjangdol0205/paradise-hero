@@ -4,7 +4,7 @@
   function buildCleanShareUrl(rawUrl, extraParams) {
     var base = String(rawUrl || (window.location.origin + window.location.pathname));
     var u = new URL(base);
-    ['internal_check', 'owner_device', 'internal_test', 'smoke_test', 'nocache'].forEach(function (k) {
+    ['internal_check', 'owner_device', 'internal_test', 'smoke_test', 'nocache', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
       u.searchParams.delete(k);
     });
     if (extraParams && typeof extraParams === 'object') {
@@ -26,9 +26,8 @@
         }
       }
     } catch (_) {}
-    if (vid) u.searchParams.set('ref', vid);
-    if (!u.searchParams.get('utm_source')) u.searchParams.set('utm_source', 'referral');
-    if (!u.searchParams.get('utm_medium')) u.searchParams.set('utm_medium', 'share');
+    var shortRef = String(vid || '').replace(/[^a-zA-Z0-9]/g, '').slice(-8);
+    if (shortRef) u.searchParams.set('ref', shortRef);
     return u.toString();
   }
   window.__dcBuildCleanShareUrl = buildCleanShareUrl;
@@ -281,11 +280,11 @@
         var shareUrl = buildCleanShareUrl('https://paradise-hero.com/winter-cards', { card: currentKey, play: '1' });
         triggerOneTouchShare(
           'HERO',
-          p.badge + ' 꽃카드 & ' + p.songTitle + ' | 김쌤의영웅라디오',
-          p.title + ' — 아래 링크를 누르시면 백운호 노래와 겨울 꽃카드가 바로 열립니다:',
+          '겨울 안부 꽃카드와 따뜻한 노래 한 곡',
+          '날이 많이 쌀쌀해졌네요. 따뜻한 겨울 꽃카드랑 듣기 좋은 노래 한 곡 같이 보내드려요. 오늘도 평안한 하루 보내세요.',
           shareUrl,
           document.getElementById('heroWinterShareToast'),
-          '노래+꽃카드 공유 링크가 복사되었습니다! 카카오톡이나 문자에 바로 붙여넣어 보내세요.'
+          '주소가 복사되었습니다. 카카오톡이나 문자에 바로 붙여넣어 보내보세요.'
         );
       });
     }

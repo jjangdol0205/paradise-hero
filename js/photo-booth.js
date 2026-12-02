@@ -845,8 +845,8 @@
           if (navigator.canShare({ files: [file] })) {
             await navigator.share({
               files: [file],
-              title: '백운호와 함께 찍은 김쌤의영웅라디오 기념사진 💚',
-              text: '어머님·아버님, 가상 트로트 가수 백운호와 함께 찍은 기념사진이에요! 사랑방 포토부스에서 무료로 만드실 수 있습니다 🌸',
+              title: '백운호 기념사진',
+              text: '백운호랑 같이 기념사진 한 장 만들어 봤어요. 재미삼아 한번 보셔요.',
               url: window.location.href
             });
             return true;

@@ -841,13 +841,13 @@
           }
         } catch (_) {}
 
-        const shareText = '오늘도 건강하시고 꽃길만 걸으세요! 백운호 무료 트로트 라디오 & 아침 꽃카드 선물해 드립니다.';
+        const shareText = '날이 많이 쌀쌀해졌네요. 따뜻한 겨울 꽃카드랑 듣기 좋은 노래 한 곡 같이 보내드려요. 오늘도 평안한 하루 보내세요.';
         if (navigator.share) {
-          navigator.share({ title: '김쌤의영웅라디오 · 백운호 아침 꽃카드', text: shareText, url: shareUrl }).catch(function () {});
-          setStatus('가족·친구께 보내실 공유 창을 열었습니다.');
+          navigator.share({ title: '김쌤의 영웅라디오 · 백운호 아침 안부 꽃카드', text: shareText, url: shareUrl }).catch(function () {});
+          setStatus('가족·지인분께 보내실 공유 창을 열었습니다.');
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(shareText + ' ' + shareUrl).then(function () {
-            setStatus('안부 인사말과 주소가 복사되었습니다! 카톡방에 붙여넣기 하시면 됩니다.');
+          navigator.clipboard.writeText(shareText + '\n' + shareUrl).then(function () {
+            setStatus('안부 인사말과 주소가 복사되었습니다. 카톡방에 붙여넣어 보내보세요.');
           }).catch(function () {
             setStatus('공유 주소: ' + shareUrl);
           });

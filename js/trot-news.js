@@ -738,8 +738,8 @@
         if (!article) return;
 
         const shareData = {
-          title: `[김쌤의영웅라디오 소식란] ${article.title}`,
-          text: `${article.summary}\n\n출처: 김쌤의영웅라디오 가족 사랑방`,
+          title: article.title,
+          text: article.summary,
           url: window.location.href
         };
 

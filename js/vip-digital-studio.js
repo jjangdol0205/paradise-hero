@@ -1485,7 +1485,7 @@
               await navigator.share({
                 files: [file],
                 title: title,
-                text: '김쌤의영웅라디오 · 가상 트로트 가수 백운호 무료 안부 선물 (paradise-hero.com)'
+                text: '날이 많이 쌀쌀해졌네요. 따뜻한 안부 꽃카드 한 장 보내드려요. 오늘도 평안한 하루 보내세요.'
               });
               return;
             }

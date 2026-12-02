@@ -194,8 +194,8 @@
   async function shareOrBookmarkRoom(customUrl) {
     const targetUrl = customUrl || window.location.href.split('#')[0] || 'https://paradise-hero.com/';
     const shareData = {
-      title: '💚 유튜브 @김쌤의영웅라디오 가족 사랑방 · 가상 트로트 가수 백운호 라운지',
-      text: '어머님·아버님, 가상 트로트 가수 백운호의 중저음 노래와 인생 사연이 흐르는 김쌤의영웅라디오 사랑방입니다! 카톡에 저장해 두세요 💚',
+      title: '김쌤의 영웅라디오 · 백운호 노래와 따뜻한 사연',
+      text: '잠시 쉬어가며 듣기 좋은 노래랑 따뜻한 사연이 흐르는 라디오 쉼터예요. 편하실 때 한번 들러보세요.',
       url: targetUrl
     };
 
@@ -253,8 +253,8 @@
         if (navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
-            title: titleText || '백운호 무료 기념선물',
-            text: '김쌤의영웅라디오 가족 사랑방에서 만든 무료 카톡 안부선물입니다 💚 https://paradise-hero.com/vip.html'
+            title: titleText || '백운호 아침 안부 꽃카드',
+            text: '날이 많이 쌀쌀해졌네요. 따뜻한 안부 꽃카드 한 장 보내드려요. 오늘도 평안한 하루 보내세요.'
           });
           return true;
         }
