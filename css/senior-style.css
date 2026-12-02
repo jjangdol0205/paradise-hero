@@ -63,11 +63,12 @@ body.font-xl {
 /* ==========================================================================
    2. 기본 리셋 및 전역 레이아웃
    ========================================================================== */
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   -webkit-tap-highlight-color: rgba(212, 175, 55, 0.3);
+  transition-property: none;
 }
 
 html {
@@ -75,19 +76,34 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 195px;
   scroll-padding-bottom: 165px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background-color: var(--bg-canvas);
+  background-color: #FAF8F3;
   color: var(--text-charcoal);
-  font-family: 'Pretendard', 'NanumSquareRound', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   font-size: var(--font-base);
   line-height: var(--line-height-body);
-  letter-spacing: var(--letter-spacing);
+  letter-spacing: -0.01em;
   word-break: keep-all;
+  text-wrap: pretty;
+  font-variant-numeric: tabular-nums;
   overflow-x: hidden;
   /* 하단 상시 고정 플레이어 가림 방지 여백 */
   padding-bottom: 170px;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+h1, h2, .section-title, .safe-special-store-title, .brand-logo .logo-text, .footer-title {
+  font-family: 'Nanum Myeongjo', 'Pretendard Variable', 'Pretendard', serif;
+  text-wrap: balance;
+  letter-spacing: -0.02em;
 }
 
 a {
@@ -242,7 +258,9 @@ img {
   font-weight: 800;
   white-space: nowrap;
   border-bottom: 4px solid transparent;
-  transition: all 0.2s ease;
+  transition-property: color, background-color, border-color;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 .nav-link .nav-icon {
   font-size: 19px;
@@ -1921,7 +1939,9 @@ img {
   gap: 4px;
   text-align: center;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-  transition: all 0.18s ease;
+  transition-property: background-color, border-color, color, box-shadow, transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 .safe-theme-tab-btn:hover,
 .safe-theme-tab-btn:focus {
@@ -3622,4 +3642,211 @@ body {
 .sticky-radio-mini-drawer {
   bottom: 72px !important;
 }
+
+/* ==========================================================================
+   2026-12-02 HERO Senior Editorial Luxury Craft Overhaul
+   - 2-font system: Nanum Myeongjo (Display/Headings) + Pretendard Variable (Body/UI)
+   - Zero <20px text in header/main on PC & Mobile
+   - Tactile 54~64px hit targets, concentric radii, warm paper elevation
+   ========================================================================== */
+.senior-card,
+.safe-special-store-section,
+.hero-passwordless-club-card,
+.hero-love-letterbox-section {
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(14, 40, 32, 0.05), 0 10px 26px -10px rgba(14, 40, 32, 0.11);
+}
+
+.senior-btn,
+.btn-naver-cshop,
+.btn-coupang-influencer,
+.btn-1sec-npay,
+.btn-1sec-coupang,
+.btn-hero-club-submit,
+.btn-love-preset,
+.btn-shared-clap {
+  border-radius: 12px;
+  font-size: 20px;
+  min-height: 58px;
+  transition-property: transform, opacity, background-color, border-color, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.senior-btn:active,
+.btn-naver-cshop:active,
+.btn-coupang-influencer:active,
+.btn-1sec-npay:active,
+.btn-1sec-coupang:active {
+  transform: scale(0.985);
+}
+
+.brand-logo .logo-sub {
+  font-size: 20px;
+  line-height: 1.4;
+  color: #E2E8F0;
+}
+
+.btn-font-scaler,
+.btn-vip-header-link {
+  font-size: 20px;
+  min-height: 56px;
+  padding: 10px 18px;
+}
+
+.main-nav .nav-link {
+  font-size: 20px;
+  min-height: 58px;
+}
+
+.honesty-virtual-singer-notice,
+.section-badge,
+.section-desc,
+.safe-special-store-badge,
+.safe-special-store-desc,
+.curation-subhead-pill,
+.safe-visual-reason,
+.ftc-inline-disclosure,
+.card-ftc-note,
+.billboard-label,
+.billboard-text,
+.btn-billboard-action,
+.baek-studio-onair-pill,
+.baek-studio-time-pill,
+.baek-studio-caption,
+.hero-club-safe-note,
+.love-wall-count-pill,
+.lounge-stamp-status-label,
+.submission-pending-badge {
+  font-size: 20px !important;
+  line-height: 1.68;
+}
+
+.card-ftc-note {
+  color: #475569 !important;
+}
+
+.hero-atf-title {
+  font-size: clamp(28px, 3.6vw, 40px) !important;
+  line-height: 1.32 !important;
+  font-weight: 800 !important;
+  color: #0E2820;
+}
+
+.section-title,
+.safe-special-store-title {
+  font-size: clamp(24px, 2.5vw, 28px) !important;
+  line-height: 1.38 !important;
+  color: #0E2820;
+}
+
+.safe-visual-title {
+  font-size: 21px !important;
+  line-height: 1.45 !important;
+  font-weight: 800;
+}
+
+.site-footer,
+.site-footer p,
+.site-footer a,
+.site-footer .footer-notice p,
+.site-footer .footer-copyright,
+.site-footer .footer-ftc-disclosure {
+  font-size: 20px !important;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 132px;
+  }
+  body {
+    padding-bottom: 164px !important;
+  }
+  .site-header .header-top {
+    padding: 6px 10px !important;
+    gap: 6px !important;
+  }
+  .site-header .brand-logo .logo-icon {
+    font-size: 22px !important;
+  }
+  .site-header .brand-logo .logo-text {
+    font-size: 20px !important;
+    letter-spacing: -0.04em !important;
+    white-space: nowrap !important;
+  }
+  .site-header .btn-font-scaler {
+    min-height: 52px !important;
+    max-height: none !important;
+    padding: 8px 12px !important;
+    font-size: 20px !important;
+    letter-spacing: -0.04em !important;
+    border-radius: 14px !important;
+  }
+  .site-header .main-nav .nav-list {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: stretch !important;
+    gap: 2px !important;
+    padding: 2px 6px !important;
+    overflow: hidden !important;
+  }
+  .site-header .main-nav .nav-item {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+  }
+  .site-header .main-nav .nav-link {
+    min-height: 54px !important;
+    max-height: none !important;
+    padding: 8px 4px !important;
+    font-size: 20px !important;
+    letter-spacing: -0.055em !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  .sticky-radio-bar,
+  .sticky-radio-player {
+    height: 62px !important;
+    min-height: 60px !important;
+    max-height: 64px !important;
+    padding: 4px 8px !important;
+  }
+  .sticky-radio-bar .radio-track-title,
+  .sticky-radio-player .radio-track-title {
+    font-size: 20px !important;
+    letter-spacing: -0.03em !important;
+  }
+  .sticky-radio-bar #btn-radio-toggle,
+  .sticky-radio-bar #btn-radio-expand-up,
+  .sticky-radio-bar .btn-radio-expand-up {
+    min-height: 48px !important;
+    max-height: 50px !important;
+    height: 48px !important;
+    padding: 6px 10px !important;
+    font-size: 20px !important;
+    letter-spacing: -0.04em !important;
+  }
+}
+
+.sticky-radio-bar .radio-track-title,
+.sticky-radio-player .radio-track-title,
+.sticky-radio-bar .btn-radio-play,
+.sticky-radio-bar .btn-radio-secondary,
+.sticky-radio-bar #btn-radio-toggle,
+.sticky-radio-bar #btn-radio-next,
+.sticky-radio-bar #btn-radio-prev,
+.sticky-radio-bar #btn-radio-expand-up,
+.sticky-radio-bar .btn-radio-expand-up {
+  font-size: 20px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 
