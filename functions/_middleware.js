@@ -81,6 +81,9 @@ const HERO_DUP_REDIRECTS = new Map([
   ['/story/hero-s2-proof-2026-11-25.html', 'https://paradise-hero.com/story/hero-s2-proof-2026-11-26'],
   ['/photobooth', 'https://paradise-hero.com/booth'],
   ['/photobooth.html', 'https://paradise-hero.com/booth'],
+  ['/lounge', 'https://paradise-hero.com/community'],
+  ['/lounge/', 'https://paradise-hero.com/community'],
+  ['/lounge.html', 'https://paradise-hero.com/community'],
 ]);
 
 export async function onRequest(context) {

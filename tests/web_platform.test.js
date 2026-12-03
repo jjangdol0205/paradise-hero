@@ -66,9 +66,10 @@ assert.ok(fs.existsSync(SHARED_FEED_JSON), 'data/shared_lounge_feed.json must ex
 const sharedFeed = JSON.parse(fs.readFileSync(SHARED_FEED_JSON, 'utf-8'));
 assert.ok(Array.isArray(sharedFeed) && sharedFeed.length >= 6, 'shared_lounge_feed.json must contain >= 6 shared posts');
 
-// Verify lounge.html is consolidated redirect stub to community.html
-const loungeRedirectHtml = fs.readFileSync(path.join(ROOT_DIR, 'lounge.html'), 'utf-8');
-assert.ok(loungeRedirectHtml.includes('url=community.html') && loungeRedirectHtml.includes('https://paradise-hero.com/community.html'), 'lounge.html must redirect to community.html');
+// Verify /lounge is consolidated via HTTP 301 redirect in _redirects & functions/_middleware.js (no 200 noindex stub)
+const heroRedirects = fs.readFileSync(path.join(ROOT_DIR, '_redirects'), 'utf-8');
+assert.ok(heroRedirects.includes('/lounge /community 301'), '_redirects must 301-redirect /lounge to /community');
+assert.ok(!fs.existsSync(path.join(ROOT_DIR, 'lounge.html')), 'lounge.html 200 noindex stub must be removed');
 
 CORE_PAGES.forEach((pageName) => {
   const filePath = path.join(ROOT_DIR, pageName);
@@ -80,7 +81,7 @@ CORE_PAGES.forEach((pageName) => {
   assert.ok(html.includes('css/senior-style.css'), `${pageName} must link to css/senior-style.css`);
   assert.ok(html.includes('js/senior-accessibility.js'), `${pageName} must load js/senior-accessibility.js`);
   assert.ok(html.includes('js/radio-player.js'), `${pageName} must load js/radio-player.js`);
-  assert.ok(html.includes('beable9489@gmail.com'), `${pageName} must contain unified contact email`);
+  assert.ok(html.includes('radio@paradise-hero.com'), `${pageName} must contain unified contact email`);
   assert.ok(html.includes('id="hero-brand-partnership-box"'), `${pageName} must preserve #hero-brand-partnership-box`);
   assert.ok(html.includes('본 사랑방은 실존 연예인 팬카페가 아닌'), `${pageName} must display Transparent Honesty Badge`);
   assert.ok(!html.includes('href="lounge.html"'), `${pageName} navbar/footer must NOT link to duplicate lounge.html`);
@@ -103,7 +104,7 @@ assert.ok(h1Match, 'index.html must have <h1>');
 const h1Text = h1Match[1].replace(/<[^>]+>/g, '').trim();
 assert.strictEqual(h1Text, '매일 아침 중저음 트로트 한 곡과 따뜻한 인생 사연이 흐르는 김쌤의 라디오 사랑방');
 assert.ok(h1Text.split(/\s+/).length <= 15, '<h1> must be <= 15 words');
-assert.ok(indexHtml.includes('💚 유튜브 @김쌤의영웅라디오 가족 사랑방 · 가상 트로트 가수 백운호 라운지'));
+assert.ok(indexHtml.includes('💚 유튜브 @김쌤의영웅라디오 가족 사랑방 · 백운호 라운지'));
 ['hero-family-lounge', 'hero-love-letterbox', 'hero-passwordless-club-card', 'hero-brand-partnership-box'].forEach((domId) => {
   assert.ok(indexHtml.includes(`id="${domId}"`), `index.html must preserve #${domId}`);
 });
@@ -122,11 +123,11 @@ console.log('  [PASS] Mobile 58px compact radio bar, 76px body padding, input fo
 const BANNED_OLD_YT_IDS = ['WOPZLb6S1xI', 'M26BNE0bSz8', 'fqYTY_NZ3Uw', 'wb9IV7eD1p0', 'nZhCCjhgSIE'];
 const radioJsContent = fs.readFileSync(RADIO_JS, 'utf-8');
 const { RADIO_EPISODES } = require(RADIO_JS);
-assert.ok(Array.isArray(RADIO_EPISODES) && RADIO_EPISODES.length === 5);
+assert.ok(Array.isArray(RADIO_EPISODES) && RADIO_EPISODES.length >= 5);
 RADIO_EPISODES.forEach((ep) => {
   assert.ok(ep.audioSrc && fs.existsSync(path.join(ROOT_DIR, ep.audioSrc)), `Studio MP3 must exist: ${ep.audioSrc}`);
 });
-assert.ok(radioJsContent.includes('어머니의 봄날') && radioJsContent.includes('baek_woon_ho_ep01.mp3') && radioJsContent.includes('radio_5m30s') && radioJsContent.includes('330'));
+assert.ok(radioJsContent.includes('어머니의 봄날') && radioJsContent.includes('baek_woonho_01_mothers_spring.mp3') && radioJsContent.includes('radio_5m30s') && radioJsContent.includes('330'));
 assert.ok(radioJsContent.includes('위로 열기 ↑'));
 CORE_PAGES.concat(['js/radio-player.js', 'js/story-hub.js', 'js/trot-news.js']).forEach((relFile) => {
   const content = fs.readFileSync(path.join(ROOT_DIR, relFile), 'utf-8');

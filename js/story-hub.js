@@ -331,7 +331,13 @@
 
     if (modal) {
       var chromeBtn = modal.querySelector('#btn-inapp-open-chrome');
-      if (chromeBtn) chromeBtn.setAttribute('href', chromeIntent);
+      if (chromeBtn) {
+        if (chromeBtn.tagName === 'A') chromeBtn.setAttribute('href', chromeIntent);
+        if (chromeBtn.getAttribute('data-intent-bound') !== '1') {
+          chromeBtn.setAttribute('data-intent-bound', '1');
+          chromeBtn.addEventListener('click', function () { window.location.href = buildDynamicChromeIntentUrl(); });
+        }
+      }
       if (!modal.getAttribute('data-bound')) {
         modal.setAttribute('data-bound', '1');
         modal.addEventListener('click', function (ev) {
