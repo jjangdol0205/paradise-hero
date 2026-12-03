@@ -581,7 +581,7 @@
         fetch(cfgPath, { cache: 'force-cache' })
           .then(function (r) { return r && r.ok ? r.json() : null; })
           .then(function (cfg) {
-            if (cfg && cfg.webapp_exec_url && String(cfg.webapp_exec_url).indexOf('https://script.google.com/macros/s/') === 0) {
+            /* Legacy script.google.com blocked by strict CSP; route safely via HQ API */ if (false && cfg && cfg.webapp_exec_url) {
               cachedGasUrl = String(cfg.webapp_exec_url).trim();
               firePost(cachedGasUrl);
             }
