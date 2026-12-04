@@ -99,9 +99,11 @@
   ];
 
   const STATE_KEY = 'paradise_radio_state_v4';
+  const RESUME_KEY = 'paradise_radio_resume_v1';
   const WATCH_ACCUM_KEY = 'hq_radio_accum_sec';
   const WATCH_BEACON_SENT_KEY = 'hq_radio_5m30s_sent';
   const WATCH_TARGET_SECONDS = 330;
+  let lastResumeWriteMs = 0;
 
   // 정식 대표 롱폼 [1화] (18분 풀버전 — 유튜브 @김쌤의영웅라디오 업로드 즉시 youtubeVideoId 입력 시 자동 전환, 빈 값일 때는 깨진 iframe 0건 + 무광고 연속 스튜디오 스트림 즉시 재생)
   const FLAGSHIP_EP1_CONFIG = {
@@ -209,6 +211,92 @@
     return false;
   }
 
+  function saveResumeProgress(audio, force) {
+    try {
+      if (typeof localStorage === 'undefined') return;
+      const nowMs = Date.now();
+      if (!force && nowMs - lastResumeWriteMs < 2500) return;
+      lastResumeWriteMs = nowMs;
+      const ep = RADIO_EPISODES[currentIndex] || RADIO_EPISODES[0];
+      const curSec = audio && isFinite(audio.currentTime) ? Math.max(0, Math.floor(audio.currentTime)) : 0;
+      localStorage.setItem(
+        RESUME_KEY,
+        JSON.stringify({
+          trackIdx: currentIndex,
+          currentTime: curSec,
+          lastEp: ep ? ep.id : 'ep01',
+          song: ep ? ep.song : '',
+          savedAt: new Date().toISOString()
+        })
+      );
+    } catch (e) {}
+  }
+
+  function loadResumeProgress() {
+    try {
+      if (typeof localStorage === 'undefined') return null;
+      const raw = localStorage.getItem(RESUME_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed.trackIdx !== 'number') return null;
+      if (parsed.trackIdx < 0 || parsed.trackIdx >= RADIO_EPISODES.length) return null;
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function mountResumeListeningBanner() {
+    if (typeof document === 'undefined') return;
+    const saved = loadResumeProgress();
+    if (!saved) return;
+    const ep = RADIO_EPISODES[saved.trackIdx];
+    if (!ep) return;
+    const radioSec = document.getElementById('hero-radio-section');
+    const stageEl = document.getElementById('main-youtube-embed');
+    if (!radioSec || !stageEl || document.getElementById('btn-hero-resume-listening')) return;
+
+    const resumeSec = Math.max(0, Number(saved.currentTime) || 0);
+    const timeNote = resumeSec >= 5 ? (' · ' + formatSec(resumeSec) + '부터') : '';
+    const wrap = document.createElement('div');
+    wrap.id = 'hero-resume-listening-wrap';
+    wrap.style.cssText = 'margin: 0 0 12px;';
+    wrap.innerHTML =
+      '<button type="button" id="btn-hero-resume-listening" class="senior-btn btn-gold" style="width:100%;min-height:64px;font-size:21px;font-weight:900;border:3px solid #0E2820;">' +
+        '<span>어제 듣던 곡 이어서 듣기 ▶ (' + ep.song.replace(/[<>&"]/g, '') + timeNote + ')</span>' +
+      '</button>';
+    stageEl.parentNode.insertBefore(wrap, stageEl);
+
+    const btn = document.getElementById('btn-hero-resume-listening');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        flagshipQueueActive = false;
+        customBannerTitle = '';
+        currentIndex = saved.trackIdx;
+        const audio = ensureStudioAudioElement();
+        if (audio) {
+          const seekTarget = resumeSec;
+          const applySeekAndPlay = function () {
+            try {
+              if (seekTarget > 0 && (!isFinite(audio.duration) || seekTarget < audio.duration - 2)) {
+                audio.currentTime = seekTarget;
+              }
+            } catch (_) {}
+          };
+          if (audio.getAttribute('src') !== ep.audioSrc) {
+            audio.setAttribute('src', ep.audioSrc);
+            audio.addEventListener('loadedmetadata', applySeekAndPlay, { once: true });
+            try { audio.load(); } catch (_) {}
+          } else {
+            applySeekAndPlay();
+          }
+          loadAndPlayCurrentEpisode(true);
+        }
+        wrap.style.display = 'none';
+      });
+    }
+  }
+
   function saveState() {
     try {
       sessionStorage.setItem(
@@ -218,6 +306,8 @@
           isPlaying: isPlaying
         })
       );
+      const audio = typeof document !== 'undefined' ? document.getElementById('baek-studio-audio') : null;
+      saveResumeProgress(audio, true);
     } catch (e) {}
   }
 
@@ -280,6 +370,9 @@
       });
       audio.addEventListener('timeupdate', function () {
         syncProgressAndCaptions(audio);
+        if (!audio.paused && audio.currentTime > 1) {
+          saveResumeProgress(audio, false);
+        }
       });
       audio.addEventListener('loadedmetadata', function () {
         syncProgressAndCaptions(audio);
@@ -1027,6 +1120,7 @@
     buildStickyPlayerDOM();
     ensureStudioAudioElement();
     syncUiState(false);
+    mountResumeListeningBanner();
     ensureRealPlaybackWatchTimer();
 
     if (deepLinked) {

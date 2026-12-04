@@ -846,8 +846,39 @@
 
     var statusBanner = document.getElementById('hero-club-member-status');
     if (statusBanner) {
-      statusBanner.textContent = '🎉 환영합니다, ' + displayNick + ' 정회원님! (' + cleanEmail + ') 큰글씨 라디오 소식지 발송 대상입니다.';
+      statusBanner.textContent = '✅ 알림 등록됨 · ' + displayNick + '님 (' + cleanEmail + ') 매주 금요일 저녁 6시 라디오·꽃카드 소식지 수신 중입니다.';
       statusBanner.classList.add('visible');
+    }
+
+    var bottomForm = document.getElementById('hero-passwordless-club-form');
+    if (bottomForm && !bottomForm.dataset.userReopened) {
+      bottomForm.style.display = 'none';
+      if (statusBanner && !document.getElementById('btn-hero-reopen-club-form')) {
+        var reopenBtn = document.createElement('button');
+        reopenBtn.type = 'button';
+        reopenBtn.id = 'btn-hero-reopen-club-form';
+        reopenBtn.className = 'senior-btn btn-outline';
+        reopenBtn.style.cssText = 'margin-top:10px;min-height:60px;font-size:20px;padding:10px 16px;width:auto;';
+        reopenBtn.textContent = '이메일·소식 설정 변경하기';
+        reopenBtn.addEventListener('click', function () {
+          bottomForm.dataset.userReopened = '1';
+          bottomForm.style.display = '';
+          reopenBtn.style.display = 'none';
+        });
+        statusBanner.appendChild(document.createElement('br'));
+        statusBanner.appendChild(reopenBtn);
+      }
+    }
+
+    var topForm = document.getElementById('hero-top-club-form');
+    var topStatus = document.getElementById('hero-top-club-status');
+    if (topForm && topStatus && !topForm.dataset.userReopened) {
+      topForm.style.display = 'none';
+      topStatus.style.display = 'block';
+      topStatus.style.background = '#ECFDF5';
+      topStatus.style.borderColor = '#059669';
+      topStatus.style.color = '#064E3B';
+      topStatus.textContent = '✅ 알림 등록됨 (' + cleanEmail + ') · 매주 금요일 저녁 6시 방송과 아침 꽃카드 우편함이 활성화되었습니다.';
     }
 
     var clubNickInput = document.getElementById('hero-club-nickname');
@@ -1285,9 +1316,12 @@
           statusEl.style.color = '#064E3B';
           statusEl.textContent = (res && res.isolated_dry_run)
             ? '✅ [QA 격리 확인] 아침 꽃카드·사연 우편함 3초 등록이 정상 작동했습니다.'
-            : '✅ 등록 완료! ' + email + ' 메일함으로 아침 꽃카드와 백운호 사연 소식을 평생 무료로 보내드리겠습니다 💚';
+            : '✅ 알림 등록됨! ' + email + ' 메일함으로 매주 금요일 저녁 6시 방송과 아침 꽃카드를 평생 무료로 보내드리겠습니다 💚';
         }
         try {
+          if (!(res && res.isolated_dry_run)) {
+            syncHeroMemberDisplay({ email: email, nickname: '', segment: 'hero_news_schedule' });
+          }
           if (typeof onSuccessHeart === 'function') onSuccessHeart(getKstInfo());
         } catch (_) {}
       }).catch(function () {
