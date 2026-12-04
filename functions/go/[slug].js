@@ -15,6 +15,9 @@ const SLUG_MAP = {
   "yt-stream": "https://paradise-hero.com/stream?utm_source=youtube&utm_medium=video&utm_campaign=go_yt_stream",
   "ig": "https://paradise-hero.com/?utm_source=instagram&utm_medium=social&utm_campaign=go_ig",
   "ig-b": "https://paradise-hero.com/?utm_source=instagram&utm_medium=social&utm_campaign=go_ig&utm_content=slot_b_flowchar",
+  "clip": "https://paradise-hero.com/?utm_source=naver_clip&utm_medium=video&utm_campaign=go_clip",
+  "blog": "https://paradise-hero.com/?utm_source=naver_blog&utm_medium=editorial&utm_campaign=go_blog",
+  "kakao": "https://paradise-hero.com/?utm_source=kakaotalk&utm_medium=social&utm_campaign=go_kakao",
   "share": "https://paradise-hero.com/vip?utm_source=share_card&utm_medium=referral&utm_campaign=go_share"
 };
 const DEFAULT_PREFIX = "https://paradise-hero.com/?utm_source=go_link&utm_medium=referral&utm_campaign=";
