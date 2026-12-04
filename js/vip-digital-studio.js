@@ -838,7 +838,7 @@
 
     container.innerHTML = `
       <div style="background: #0E2820; color: #FDE68A; padding: 18px 22px; border-radius: 14px; margin-bottom: 16px;">
-        <div style="font-size: 18px; font-weight: 700; color: #A7F3D0; margin-bottom: 4px;">템포 및 리듬: ${guide.tempo}</div>
+        <div style="font-size: 20px; font-weight: 700; color: #A7F3D0; margin-bottom: 4px;">템포 및 리듬: ${guide.tempo}</div>
         <div style="font-size: 26px; font-weight: 900; margin-bottom: 8px;">${guide.title}</div>
         <div style="font-size: 21px; line-height: 1.6; color: #FFFFFF;">${guide.key_note}</div>
       </div>
@@ -1077,8 +1077,8 @@
       .map(
         (item) => `
         <div style="background:#0E2820; color:#FFFFFF; border:2px solid #D4AF37; border-radius:12px; padding:12px 16px;">
-          <strong style="color:#FDE68A; font-size:18px;">🕯️ [${item.name}]</strong>
-          <p style="font-size:18px; color:#ECFDF5; margin-top:4px;">"${item.wish}"</p>
+          <strong style="color:#FDE68A; font-size:20px;">🕯️ [${item.name}]</strong>
+          <p style="font-size:20px; color:#ECFDF5; margin-top:4px;">"${item.wish}"</p>
         </div>`
       )
       .join('');
@@ -1341,11 +1341,11 @@
           <div id="vip-wall-flywheel-box" style="background:#ECFDF5; border:2.5px solid #0E2820; border-radius:16px; padding:16px; margin-bottom:14px; text-align:left;">
             <div style="font-size:20px; font-weight:900; color:#0E2820; margin-bottom:8px;">💐 가족·이웃과 함께 나누는 오늘의 안부 한 줄</div>
             <div style="display:grid; gap:8px; margin-bottom:10px;">
-              <input type="text" id="hero-wall-quick-nick" maxlength="28" aria-label="별명" placeholder="별명 (예: 대구 이순자 어머님)" style="width:100%; min-height:50px; padding:10px 14px; font-size:19px; font-weight:700; border:2px solid #0E2820; border-radius:10px; background:#FFFFFF; color:#111827;">
-              <input type="text" id="hero-wall-quick-msg" maxlength="160" aria-label="오늘의 안부 한 줄" placeholder="오늘의 따뜻한 안부 한 줄을 적어주세요" style="width:100%; min-height:50px; padding:10px 14px; font-size:19px; font-weight:700; border:2px solid #0E2820; border-radius:10px; background:#FFFFFF; color:#111827;">
+              <input type="text" id="hero-wall-quick-nick" maxlength="28" aria-label="별명" placeholder="별명 (예: 대구 이순자 어머님)" style="width:100%; min-height:60px; padding:10px 14px; font-size:20px; font-weight:700; border:2px solid #0E2820; border-radius:10px; background:#FFFFFF; color:#111827;">
+              <input type="text" id="hero-wall-quick-msg" maxlength="160" aria-label="오늘의 안부 한 줄" placeholder="오늘의 따뜻한 안부 한 줄을 적어주세요" style="width:100%; min-height:60px; padding:10px 14px; font-size:20px; font-weight:700; border:2px solid #0E2820; border-radius:10px; background:#FFFFFF; color:#111827;">
             </div>
             <button type="button" id="btn-hero-card-post-wall" style="width:100%; min-height:62px; padding:12px 16px; border-radius:12px; border:2px solid #D4AF37; background:#0E2820; color:#FEF08A; font-size:20px; font-weight:900; cursor:pointer;">💌 오늘의 안부 한 줄 사랑방 담벼락에 남기기</button>
-            <div id="hero-wall-quick-status" role="status" aria-live="polite" style="display:none; margin-top:10px; padding:10px 12px; border-radius:10px; background:#FFFFFF; border:2px solid #047857; color:#065F46; font-size:18px; font-weight:800; line-height:1.5;"></div>
+            <div id="hero-wall-quick-status" role="status" aria-live="polite" style="display:none; margin-top:10px; padding:10px 12px; border-radius:10px; background:#FFFFFF; border:2px solid #047857; color:#065F46; font-size:20px; font-weight:800; line-height:1.5;"></div>
           </div>
           <button type="button" id="btn-close-vip-longpress" class="btn btn-emerald btn-full" style="min-height:60px; font-size:21px; font-weight:900;">✅ 사진 저장 완료! (창 닫기)</button>
         </div>
