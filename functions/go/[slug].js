@@ -10,12 +10,12 @@ const SLUG_MAP = {
   "yt": "https://paradise-hero.com/?utm_source=youtube&utm_medium=video&utm_campaign=go_yt",
   "yt-a": "https://paradise-hero.com/?utm_source=youtube&utm_medium=video&utm_campaign=go_yt&utm_content=slot_a_realui",
   "yt-b": "https://paradise-hero.com/?utm_source=youtube&utm_medium=video&utm_campaign=go_yt&utm_content=slot_b_flowchar",
-  "yt-radio": "https://paradise-hero.com/radio.html?utm_source=youtube&utm_medium=video&utm_campaign=go_yt_radio",
-  "yt-card": "https://paradise-hero.com/vip.html?utm_source=youtube&utm_medium=video&utm_campaign=go_yt_card",
+  "yt-radio": "https://paradise-hero.com/radio?utm_source=youtube&utm_medium=video&utm_campaign=go_yt_radio",
+  "yt-card": "https://paradise-hero.com/vip?utm_source=youtube&utm_medium=video&utm_campaign=go_yt_card",
   "yt-stream": "https://paradise-hero.com/stream?utm_source=youtube&utm_medium=video&utm_campaign=go_yt_stream",
   "ig": "https://paradise-hero.com/?utm_source=instagram&utm_medium=social&utm_campaign=go_ig",
   "ig-b": "https://paradise-hero.com/?utm_source=instagram&utm_medium=social&utm_campaign=go_ig&utm_content=slot_b_flowchar",
-  "share": "https://paradise-hero.com/vip.html?utm_source=share_card&utm_medium=referral&utm_campaign=go_share"
+  "share": "https://paradise-hero.com/vip?utm_source=share_card&utm_medium=referral&utm_campaign=go_share"
 };
 const DEFAULT_PREFIX = "https://paradise-hero.com/?utm_source=go_link&utm_medium=referral&utm_campaign=";
 
@@ -46,10 +46,12 @@ export async function onRequestGet(context) {
 
   const ref = String(context.request.headers.get('referer') || '').slice(0, 240);
   const ua = String(context.request.headers.get('user-agent') || '').slice(0, 140);
+  const clientIp = String(context.request.headers.get('cf-connecting-ip') || '').trim();
 
   if (typeof context.waitUntil === 'function') {
     const trackHeaders = { 'Content-Type': 'application/json' };
     if (isTest) trackHeaders['X-Internal-Test'] = '1';
+    if (clientIp) trackHeaders['X-Original-Visitor-IP'] = clientIp;
     context.waitUntil(
       fetch('https://api.truthofmarket.com/api/track-go', {
         method: 'POST',
@@ -60,6 +62,7 @@ export async function onRequestGet(context) {
           utm_content: utmContent,
           is_test: isTest,
           owner_device: isOwnerDevice,
+          client_ip: clientIp,
           ref: ref,
           ua: ua,
           ts: new Date().toISOString()
