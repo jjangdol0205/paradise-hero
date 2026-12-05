@@ -103,4 +103,17 @@
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
   </url>
+
+  <url>
+    <loc>https://paradise-hero.com/columns/morning-park-walk-trot-earphone-guide</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://paradise-hero.com/columns/trot-concert-3hour-cushion-shawl-checklist</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
 </urlset>
