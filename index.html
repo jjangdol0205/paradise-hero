@@ -40,9 +40,10 @@
       #main-content.container { padding-top: 8px !important; padding-bottom: 156px !important; }
       .hero-atf-card { padding: 12px 14px !important; margin-bottom: 14px !important; }
       .honesty-virtual-singer-notice { font-size: 20px !important; line-height: 1.42 !important; padding: 8px 10px !important; margin-bottom: 8px !important; }
-      .hero-atf-portrait-img { max-height: 112px !important; width: auto !important; margin: 0 auto !important; }
+      .hero-atf-portrait-img { max-height: 96px !important; width: auto !important; margin: 0 auto !important; }
+      .hero-atf-split-grid { gap: 8px !important; }
       .hero-atf-card .section-badge { font-size: 20px !important; line-height: 1.38 !important; padding: 5px 12px !important; margin-bottom: 6px !important; }
-      .hero-atf-title { font-size: 24px !important; line-height: 1.28 !important; margin: 4px 0 8px !important; }
+      #hero-main-heading.hero-atf-title { font-size: 24px !important; line-height: 1.28 !important; margin: 4px 0 8px !important; }
       .hero-atf-card .section-desc { font-size: 20px !important; line-height: 1.62 !important; margin: 4px 0 0 !important; }
       #btn-hero-radio-now { min-height: 64px !important; font-size: 21px !important; padding: 14px 16px !important; }
       .hero-atf-secondary-row { display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; }
@@ -118,34 +119,28 @@
     <!-- 1. 히어로 영역 (1줄 안내 + 백운호 초상 & ▶ 방송 듣기 첫 화면 즉시 노출) -->
     <section class="senior-card highlight-card hero-atf-card" aria-labelledby="hero-main-heading" style="border: 3px solid var(--brand-gold); padding: 16px 20px; margin-bottom: 16px;">
       <div class="honesty-virtual-singer-notice">
-        🎙️ 본 사랑방은 실존 연예인 팬카페가 아닌, AI 가상 트로트 가수 '백운호'와 5070 가족이 함께 가꾸는 창작 라디오 쉼터입니다.
+        🎙️ 실존 연예인 팬카페가 아닌 AI 가상 트로트 가수 '백운호' 창작 라디오입니다.
       </div>
 
       <div class="hero-atf-split-grid">
         <div style="text-align: center;">
           <img src="assets/baek_woon_ho_main.png" alt="김쌤의영웅라디오 전속 가상 트로트 가수 백운호 공식 일러스트" class="hero-atf-portrait-img">
-          <p style="font-size: 20px; font-weight: 800; color: #334155; margin: 10px 0 0; line-height: 1.5;">
-            🎙️ 전속 가상 트로트 가수 『백운호』 · 〈어머니의 봄날〉
-          </p>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; flex-direction: column; gap: 10px;">
           <div>
-            <span class="section-badge" style="background: #0E2820; color: #FEF08A; font-size: 20px; padding: 6px 16px; margin-bottom: 10px; line-height: 1.45;">
-              💚 유튜브 @김쌤의영웅라디오 가족 사랑방 · 백운호 라운지
-            </span>
-            <h1 id="hero-main-heading" class="section-title hero-atf-title" style="font-size: clamp(28px, 3.6vw, 40px); line-height: 1.32; margin: 6px 0 10px;">
-              매일 아침 중저음 트로트 한 곡과 따뜻한 인생 사연이 흐르는 김쌤의 라디오 사랑방
+            <h1 id="hero-main-heading" class="section-title hero-atf-title" data-kaizen-lock="1" style="font-size: clamp(28px, 3.6vw, 40px); line-height: 1.32; margin: 4px 0 8px;">
+              새벽 부엌 어머니 사연과 백운호 2분 45초 완곡 라디오
             </h1>
           </div>
 
-          <a href="#hero-radio-section" id="btn-hero-radio-now" class="senior-btn btn-gold btn-hero-atf" style="min-height: 66px; font-size: 22px; text-decoration: none;">
+          <a href="#hero-radio-section" id="btn-hero-radio-now" class="senior-btn btn-gold btn-hero-atf" data-kaizen-lock="1" style="min-height: 66px; font-size: 21px; text-decoration: none;">
             <span aria-hidden="true">▶️</span>
-            <span>백운호 〈어머니의 봄날〉 2분 45초 완곡 바로 듣기 (▶ 무료)</span>
+            <span>백운호 〈어머니의 봄날〉 2분 45초 무료 완곡 듣기</span>
           </a>
 
-          <p class="section-desc" style="font-size: 20px; line-height: 1.72; font-weight: 700; color: #1B4D3E; margin: 0;">
-            가족을 위해 평생을 바치신 어머님·아버님, 당신이 우리 인생의 진짜 영웅입니다! 깊은 중저음 노래와 사연으로 따뜻하게 안아드립니다.
+          <p class="section-desc" style="font-size: 20px; line-height: 1.65; font-weight: 700; color: #1B4D3E; margin: 0;">
+            광고 0초·로그인 없음 — 백운호 6곡 완곡과 매주 금요일 18시 15분 사연 방송을 평생 무료로 들으세요.
           </p>
 
           <div class="hero-atf-secondary-row">

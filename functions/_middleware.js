@@ -165,6 +165,7 @@ export async function onRequest(context) {
       if (val && val.length <= 220 && !HERO_FORBIDDEN_RE.test(val)) {
         rewriter = rewriter.on(selector, {
           element(el) {
+            if (!previewId && el.getAttribute('data-kaizen-lock') === '1') return;
             el.setInnerContent(val, { html: false });
           },
         });
